@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コラム｜ねんどとメッシュ</title>
+<meta name="description" content="造形に関連する漫画・イラスト・4コマと、軽いコラムを集めたページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#4169e1;
+  --blue-deep:#2b49b0;
+  --blue-pale:#dfe6fb;
+  --clay:#d4d6da;
+  --clay-light:#e8e9ec;
+  --clay-dark:#8a8d94;
+  --ink:#2a2c31;
+  --paper:#f4f5f7;
+  --display:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;
+  --body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.85;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* ヘッダー */
+header{background:var(--ink);color:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.logo{font-family:var(--display);font-size:1.15rem;text-decoration:none;letter-spacing:.04em}
+.logo span{color:#8fa7f0}
+nav ul{list-style:none;display:flex;gap:4px;flex-wrap:wrap}
+nav a{display:block;padding:6px 14px;text-decoration:none;font-size:.92rem;border-radius:3px;color:#d9dce3}
+nav a:hover{background:#3a3d44;color:#fff}
+nav a[aria-current="page"]{background:var(--blue);color:#fff}
+
+/* ページ見出し */
+.page-head{background:var(--clay);border-bottom:6px solid var(--blue)}
+.page-head .wrap{padding-top:44px;padding-bottom:40px}
+.page-head h1{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.25}
+.page-head p{margin-top:10px;color:#3b3e45;max-width:34em}
+.jump{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;list-style:none}
+.jump a{display:block;background:var(--paper);border:2px solid var(--ink);padding:2px 14px;font-weight:700;font-size:.9rem;text-decoration:none}
+.jump a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* セクション */
+section{padding:56px 0}
+section:nth-of-type(even){background:var(--clay-light)}
+h2{font-family:var(--display);font-weight:400;font-size:1.6rem;line-height:1.4;margin-bottom:6px;scroll-margin-top:16px}
+.sec-note{color:#5b5e66;margin-bottom:28px;max-width:36em}
+
+/* 漫画・イラスト */
+.works{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.work{background:#fff;border:2px solid var(--ink)}
+.work .img{aspect-ratio:4/3;background:var(--clay);display:flex;align-items:center;justify-content:center;color:var(--clay-dark);font-size:.85rem;border-bottom:2px solid var(--ink);overflow:hidden}
+.work .img img{width:100%;height:100%;object-fit:cover;display:block}
+.work .cap{padding:10px 14px}
+.work .cap b{display:block;font-size:.95rem}
+.work .cap span{font-size:.8rem;color:var(--clay-dark)}
+
+/* 4コマ */
+.yonkoma{list-style:none;max-width:420px;margin:0 auto 12px}
+.yonkoma li{background:#fff;border:2px solid var(--ink);padding:18px 20px;position:relative;min-height:112px}
+.yonkoma li + li{margin-top:22px}
+.yonkoma li + li::before{content:"▼";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:.8rem;color:var(--blue);line-height:22px}
+.yonkoma .no{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:.78rem;padding:0 8px;margin-bottom:6px}
+.yonkoma p{font-size:.95rem}
+.yk-title{text-align:center;font-weight:700;margin-bottom:14px}
+.yk-note{text-align:center;font-size:.82rem;color:var(--clay-dark);margin-top:16px}
+
+/* コラム */
+.articles{list-style:none;max-width:720px}
+.art{background:#fff;border:2px solid var(--ink);padding:22px 24px}
+.art + .art{margin-top:20px}
+.art time{font-size:.82rem;font-weight:700;color:var(--blue)}
+.art h3{font-size:1.15rem;line-height:1.5;margin:2px 0 8px}
+.art p + p{margin-top:8px}
+
+footer{background:var(--ink);color:#b8bcc6;padding:28px 0;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">ねんどと<span>メッシュ</span></a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="blog.html">ブログ</a></li>
+        <li><a href="column.html" aria-current="page">コラム</a></li>
+        <li><a href="about.html">このサイトについて</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1>コラム</h1>
+    <p>造形に関連する漫画やイラスト、4コマ、そして軽いコラム。勉強のあいまに描いたり書いたりしたものを置いています。</p>
+    <ul class="jump">
+      <li><a href="#works">漫画・イラスト</a></li>
+      <li><a href="#yonkoma">4コマ</a></li>
+      <li><a href="#articles">コラム</a></li>
+    </ul>
+  </div>
+</div>
+
+<main>
+  <!-- ここから下のタイトル・本文はすべてサンプルです。自分の作品と文章に差し替えてください -->
+
+  <section id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <h2 id="works-title">漫画・イラスト</h2>
+      <p class="sec-note">造形をテーマに描いたものを並べます。</p>
+      <ul class="works">
+        <!--
+          画像の入れ方：<div class="img">の中身を
+          <img src="images/ファイル名.png" alt="作品の説明">
+          に書き換えてください。
+        -->
+        <li class="work"><div class="img">ここに画像</div><div class="cap"><b>粘土をこねるキャラクター</b><span>イラスト</span></div></li>
+        <li class="work"><div class="img">ここに画像</div><div class="cap"><b>原型師の一日</b><span>漫画</span></div></li>
+        <li class="work"><div class="img">ここに画像</div><div class="cap"><b>ワイヤーフレームの少女</b><span>イラスト</span></div></li>
+        <li class="work"><div class="img">ここに画像</div><div class="cap"><b>特殊メイクの裏側</b><span>漫画</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="yonkoma" aria-labelledby="yonkoma-title">
+    <div class="wrap">
+      <h2 id="yonkoma-title">4コマ</h2>
+      <p class="sec-note">勉強中のあるあるを、4コマで。</p>
+      <p class="yk-title">「あごの長さ」</p>
+      <ol class="yonkoma">
+        <li><span class="no">1</span><p>粘土で顔をつくる。「今日はいい感じかも！」</p></li>
+        <li><span class="no">2</span><p>ふと離れて見てみると、どこか違和感が。</p></li>
+        <li><span class="no">3</span><p>あごが長すぎた。ちょっとずつ削る。</p></li>
+        <li><span class="no">4</span><p>削りすぎて、今度は短い。</p></li>
+      </ol>
+      <p class="yk-note">※この4コマはサンプルです。画像にするときは<br>各コマを &lt;li&gt; ごと &lt;img&gt; に置き換えてもOKです。</p>
+    </div>
+  </section>
+
+  <section id="articles" aria-labelledby="articles-title">
+    <div class="wrap">
+      <h2 id="articles-title">軽いコラム</h2>
+      <p class="sec-note">造形にまつわるあれこれを、気楽に書きます。</p>
+      <div class="articles">
+        <article class="art">
+          <time datetime="2026-10-08">2026.10.08</time>
+          <h3>3DCGは「引き算」？ 粘土は「足し算」？</h3>
+          <p>粘土のフィギュアは、少しずつ盛って形をつくる足し算の世界。3DCGのスカルプトも似ているけれど、ポリゴンを整えていく作業には、削って整える引き算の感覚もあって、どちらも奥が深い。</p>
+          <p>両方をやってみると、一方の経験がもう一方を助けてくれる気がします。</p>
+        </article>
+        <article class="art">
+          <time datetime="2026-10-03">2026.10.03</time>
+          <h3>SFXの「ウソ」がおもしろい</h3>
+          <p>映画の特殊造形は、画面に映る角度から逆算してつくられていることが多いそうです。本物そっくりに見えて、じつは正面からしかちゃんとできていない、なんてことも。</p>
+          <p>見せたいものだけを、いちばんよく見える形で。造形の基本かもしれません。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 ねんどとメッシュ</span>
+    <span><a href="about.html">このサイトについて</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
